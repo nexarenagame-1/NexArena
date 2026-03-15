@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexArena</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fuente moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+<body>
+  <!-- Contenedor principal -->
+  <div class="layout">
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside class="sidebar">
+      <div>
+        <!-- Logo -->
+        <div class="brand">
+          <div class="brand-line"></div>
+          <h1>Nex<span>Arena</span></h1>
+        </div>
+
+        <!-- Menú principal -->
+        <div class="menu-block">
+          <p class="menu-label">PRINCIPAL</p>
+
+          <!-- data-view sirve para saber qué sección mostrar -->
+          <button class="menu-item active" data-view="dashboard">
+            <span class="menu-icon">🏠</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="menu-item" data-view="torneos">
+            <span class="menu-icon">🏆</span>
+            <span>Torneos</span>
+          </button>
+
+          <button class="menu-item" data-view="matchmaking">
+            <span class="menu-icon">⚡</span>
+            <span>Matchmaking</span>
+          </button>
+
+          <button class="menu-item" data-view="comunidad">
+            <span class="menu-icon">👥</span>
+            <span>Comunidad</span>
+          </button>
+        </div>
+
+        <!-- Menú cuenta -->
+        <div class="menu-block">
+          <p class="menu-label">CUENTA</p>
+
+          <button class="menu-item" data-view="perfil">
+            <span class="menu-icon">👤</span>
+            <span>Mi Perfil</span>
+          </button>
+
+          <button class="menu-item" data-view="configuracion">
+            <span class="menu-icon">⚙️</span>
+            <span>Configuración</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Usuario abajo -->
+      <div class="user-card">
+        <div class="user-avatar">JG</div>
+        <div>
+          <h4>JuanGamer</h4>
+          <p>Oro II · 1,842 MMR</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================
+         CONTENIDO
+    ========================== -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="page-title-box">
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search">
+            <span>🔍</span>
+            <input type="text" placeholder="Buscar torneos..." />
+          </div>
+
+          <button class="icon-btn">🔔</button>
+          <button class="primary-btn" id="openCreateModal">+ Crear Torneo</button>
+        </div>
+      </header>
+
+      <!-- =========================
+           VISTA DASHBOARD
+      ========================== -->
+      <section class="view active" id="dashboard">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">👥</div>
+            <h3>48,291</h3>
+            <p>Jugadores activos</p>
+            <small class="text-green">↑ 12% este mes</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon gold">🏆</div>
+            <h3>1,847</h3>
+            <p>Torneos activos</p>
+            <small class="text-orange">↑ 8% esta semana</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon yellow">💰</div>
+            <h3>$892K</h3>
+            <p>Premios entregados</p>
+            <small class="text-green">↑ 31% este año</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon gray">🎮</div>
+            <h3>24</h3>
+            <p>Partidas en vivo</p>
+            <small class="text-red">● En vivo ahora</small>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Torneos Activos</h3>
+              <a href="#" class="panel-link">Ver todos →</a>
+            </div>
+
+            <div class="list">
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🎯</div>
+                  <div>
+                    <h4>Valorant Pro Series — Semana 4</h4>
+                    <p>128 equipos · 5v5 · Avanzado</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$2,500</strong>
+                  <span class="badge red">● En Vivo</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🧙</div>
+                  <div>
+                    <h4>League of Legends — Copa NexArena</h4>
+                    <p>64 equipos · 5v5 · Intermedio</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$1,000</strong>
+                  <span class="badge green">● Abierto</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🔫</div>
+                  <div>
+                    <h4>CS2 Beginners Cup #12</h4>
+                    <p>256 jugadores · 1v1 · Principiante</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$500</strong>
+                  <span class="badge green">● Abierto</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">⚽</div>
+                  <div>
+                    <h4>FIFA 24 Weekend League</h4>
+                    <p>512 jugadores · 1v1 · Todos</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$750</strong>
+                  <span class="badge orange">● Próximo</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🎮</div>
+                  <div>
+                    <h4>Fortnite Solo Championship</h4>
+                    <p>100 jugadores · Solo · Intermedio</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$300</strong>
+                  <span class="badge orange">● Próximo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Top Jugadores</h3>
+              <a href="#" class="panel-link">Global →</a>
+            </div>
+
+            <div class="ranking-list">
+              <div class="ranking-row">
+                <span class="rank-medal">🥇</span>
+                <div class="mini-box orange-box">XR</div>
+                <div class="ranking-info">
+                  <h4>xRaider_Pro</h4>
+                  <p>Valorant</p>
+                </div>
+                <strong>9,841</strong>
+              </div>
+
+              <div class="ranking-row">
+                <span class="rank-medal">🥈</span>
+                <div class="mini-box purple-box">SK</div>
+                <div class="ranking-info">
+                  <h4>SkyKnight</h4>
+                  <p>LoL</p>
+                </div>
+                <strong>9,320</strong>
+              </div>
+
+              <div class="ranking-row">
+                <span class="rank-medal">🥉</span>
+                <div class="mini-box cyan-box">NX</div>
+                <div class="ranking-info">
+                  <h4>NeoX_Gaming</h4>
+                  <p>CS2</p>
+                </div>
+                <strong>8,774</strong>
+              </div>
+
+              <div class="ranking-row">
+                <span class="rank-number">04</span>
+                <div class="mini-box pink-box">VQ</div>
+                <div class="ranking-info">
+                  <h4>VoidQueen</h4>
+                  <p>Valorant</p>
+                </div>
+                <strong>8,210</strong>
+              </div>
+
+              <div class="ranking-row">
+                <span class="rank-number">05</span>
+                <div class="mini-box blue-box">ZX</div>
+                <div class="ranking-info">
+                  <h4>ZenX_42</h4>
+                  <p>CS2</p>
+                </div>
+                <strong>7,890</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           VISTA TORNEOS
+      ========================== -->
+      <section class="view" id="torneos">
+        <div class="panel">
+          <div class="filters">
+            <div class="tags" id="gameFilters">
+              <button class="tag active">Todos</button>
+              <button class="tag">🎯 Valorant</button>
+              <button class="tag">🧙 LoL</button>
+              <button class="tag">🔫 CS2</button>
+              <button class="tag">⚽ FIFA</button>
+              <button class="tag">🎮 Fortnite</button>
+            </div>
+
+            <select class="select">
+              <option>Todos los niveles</option>
+              <option>Principiante</option>
+              <option>Intermedio</option>
+              <option>Avanzado</option>
+              <option>Pro</option>
+            </select>
+          </div>
+
+          <div class="list">
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">🎯</div>
+                <div>
+                  <h4>Valorant Pro Series — Semana 4</h4>
+                  <p>128 equipos · 5v5 · Avanzado · Hoy 20:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$2,500</strong>
+                <span class="badge red">● En Vivo</span>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">🧙</div>
+                <div>
+                  <h4>League of Legends — Copa NexArena</h4>
+                  <p>64 equipos · 5v5 · Intermedio · Mañana 18:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$1,000</strong>
+                <span class="badge green">● Abierto</span>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">🔫</div>
+                <div>
+                  <h4>CS2 Beginners Cup #12</h4>
+                  <p>256 jugadores · 1v1 · Principiante · Sáb 15:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$500</strong>
+                <span class="badge green">● Abierto</span>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">⚽</div>
+                <div>
+                  <h4>FIFA 24 Weekend League</h4>
+                  <p>512 jugadores · 1v1 · Todos · Dom 12:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$750</strong>
+                <span class="badge orange">● Próximo</span>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">🎮</div>
+                <div>
+                  <h4>Fortnite Solo Championship</h4>
+                  <p>100 jugadores · Solo · Intermedio · Jue 19:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$300</strong>
+                <span class="badge orange">● Próximo</span>
+              </div>
+            </div>
+
+            <div class="list-row">
+              <div class="list-left">
+                <div class="game-pill">📍</div>
+                <div>
+                  <h4>Apex Legends Trios Cup</h4>
+                  <p>48 equipos · 3v3 · Avanzado · Vie 21:00</p>
+                </div>
+              </div>
+              <div class="list-right">
+                <strong>$1,800</strong>
+                <span class="badge green">● Abierto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           VISTA MATCHMAKING
+      ========================== -->
+      <section class="view" id="matchmaking">
+        <div class="panel hero-panel">
+          <div class="hero-icon">⚡</div>
+          <h3>Emparejamiento Inteligente</h3>
+          <p>Encuentra rivales con tu mismo nivel. Nuestro sistema analiza tu MMR y estilo de juego.</p>
+
+          <div class="tags level-group">
+            <button class="tag active">🌱 Principiante</button>
+            <button class="tag">⚔️ Intermedio</button>
+            <button class="tag">🔥 Avanzado</button>
+            <button class="tag">💎 Pro</button>
+          </div>
+
+          <div class="hero-controls">
+            <select class="select">
+              <option>🎯 Valorant</option>
+              <option>🧙 LoL</option>
+              <option>🔫 CS2</option>
+              <option>⚽ FIFA</option>
+            </select>
+
+            <select class="select">
+              <option>1v1</option>
+              <option>3v3</option>
+              <option>5v5</option>
+              <option>Solo</option>
+            </select>
+          </div>
+
+          <button class="primary-btn big-button">⚡ Buscar Partida</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Jugadores en Búsqueda</h3>
+              <span class="panel-muted">2,841 en línea</span>
+            </div>
+
+            <div class="players-list">
+              <div class="player-row">
+                <span class="dot online"></span>
+                <div class="mini-box">AK</div>
+                <div class="ranking-info">
+                  <h4>AxeKing_99</h4>
+                  <p>Valorant · Oro III · 1v1</p>
+                </div>
+                <button class="outline-btn">Retar</button>
+              </div>
+
+              <div class="player-row">
+                <span class="dot online"></span>
+                <div class="mini-box">LM</div>
+                <div class="ranking-info">
+                  <h4>LunaMapper</h4>
+                  <p>LoL · Platino I · 5v5</p>
+                </div>
+                <button class="outline-btn">Retar</button>
+              </div>
+
+              <div class="player-row">
+                <span class="dot busy"></span>
+                <div class="mini-box">PX</div>
+                <div class="ranking-info">
+                  <h4>PixelXero</h4>
+                  <p>CS2 · Plata IV · 1v1</p>
+                </div>
+                <button class="outline-btn">Retar</button>
+              </div>
+
+              <div class="player-row">
+                <span class="dot online"></span>
+                <div class="mini-box">GH</div>
+                <div class="ranking-info">
+                  <h4>GhostHunter</h4>
+                  <p>Valorant · Diamante II · 5v5</p>
+                </div>
+                <button class="outline-btn">Retar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel mmr-panel">
+            <h3>Tu MMR</h3>
+            <div class="mmr-value">1,842</div>
+            <p>Match Making Rating</p>
+            <span class="rank-chip">Oro II</span>
+
+            <div class="progress">
+              <div class="progress-bar"></div>
+            </div>
+
+            <small>Próximo rango en +158 MMR</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           VISTA COMUNIDAD
+      ========================== -->
+      <section class="view" id="comunidad">
+        <div class="community-grid">
+          <article class="community-card g1">
+            <div class="community-icon">🎯</div>
+            <h3>Valorant Colombia</h3>
+            <p>La comunidad más grande de Valorant LATAM. Torneos diarios y coaching.</p>
+            <div class="community-footer">
+              <span>👥 12,441</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+
+          <article class="community-card g2">
+            <div class="community-icon">🧙</div>
+            <h3>LoL LATAM Pro</h3>
+            <p>Builds, análisis de partidas y team finding para ranked.</p>
+            <div class="community-footer">
+              <span>👥 8,920</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+
+          <article class="community-card g3">
+            <div class="community-icon">🔫</div>
+            <h3>CS2 Academy</h3>
+            <p>Para jugadores que quieren mejorar. VOD reviews y scrimmages.</p>
+            <div class="community-footer">
+              <span>👥 5,230</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+
+          <article class="community-card g4">
+            <div class="community-icon">⚡</div>
+            <h3>Mujeres en Gaming</h3>
+            <p>Espacio seguro para jugadoras de todos los niveles.</p>
+            <div class="community-footer">
+              <span>👥 3,180</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+
+          <article class="community-card g5">
+            <div class="community-icon">🌱</div>
+            <h3>Rookies NexArena</h3>
+            <p>Para principiantes. Ambiente amigable, sin toxicidad.</p>
+            <div class="community-footer">
+              <span>👥 7,810</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+
+          <article class="community-card g6">
+            <div class="community-icon">🏆</div>
+            <h3>Elite Tournament Org</h3>
+            <p>Recursos y mejores prácticas para organizadores.</p>
+            <div class="community-footer">
+              <span>👥 1,450</span>
+              <button class="outline-btn small">Unirse</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================
+           VISTA PERFIL
+      ========================== -->
+      <section class="view" id="perfil">
+        <div class="profile-card">
+          <div class="profile-left">
+            <div class="profile-avatar big">JG</div>
+            <div>
+              <h2>JuanGamer</h2>
+              <p>@juangamer · Bogotá, Colombia · Miembro desde Ene 2024</p>
+
+              <div class="tags">
+                <span class="tag active">⚔️ Intermedio</span>
+                <span class="tag">🎯 Valorant Main</span>
+                <span class="tag verified">✔ Verificado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-right">
+            <div>
+              <strong>47</strong>
+              <span>Torneos</span>
+            </div>
+            <div>
+              <strong>12</strong>
+              <span>Victorias</span>
+            </div>
+            <div>
+              <strong>68%</strong>
+              <span>Win Rate</span>
+            </div>
+            <div>
+              <strong class="money">$380</strong>
+              <span>Ganados</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Historial de Torneos</h3>
+            </div>
+
+            <div class="list">
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🎯</div>
+                  <div>
+                    <h4>Valorant Pro Series — Sem 3</h4>
+                    <p>Top 4 · 128 equipos</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$250</strong>
+                  <span class="badge green">Finalizado</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🔫</div>
+                  <div>
+                    <h4>CS2 Weekly Cup #8</h4>
+                    <p>Campeón · 64 jugadores</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>$130</strong>
+                  <span class="badge green">Finalizado</span>
+                </div>
+              </div>
+
+              <div class="list-row">
+                <div class="list-left">
+                  <div class="game-pill">🧙</div>
+                  <div>
+                    <h4>LoL Amateur League</h4>
+                    <p>Top 8 · 32 equipos</p>
+                  </div>
+                </div>
+                <div class="list-right">
+                  <strong>—</strong>
+                  <span class="badge green">Finalizado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel rank-panel">
+            <h3>Rango Actual</h3>
+            <div class="rank-icon">🏅</div>
+            <h2>Oro II</h2>
+            <p>1,842 MMR</p>
+
+            <div class="progress">
+              <div class="progress-bar"></div>
+            </div>
+
+            <div class="rank-scale">
+              <span>Oro II</span>
+              <span>Oro III en 158 pts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           VISTA CONFIGURACIÓN
+      ========================== -->
+      <section class="view" id="configuracion">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Configuración</h3>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting-box">
+              <h4>Notificaciones</h4>
+              <p>Recibe avisos sobre torneos, resultados y partidas.</p>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-box">
+              <h4>Modo competitivo</h4>
+              <p>Muestra métricas avanzadas y tu rendimiento reciente.</p>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-box">
+              <h4>Perfil público</h4>
+              <p>Permite que otros jugadores vean tu perfil y estadísticas.</p>
+              <label class="switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-box">
+              <h4>Tema oscuro</h4>
+              <p>Interfaz moderna con colores oscuros estilo gaming.</p>
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================
+       MODAL CREAR TORNEO
+  ========================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Crear Torneo</h3>
+        <p>Configura y publica tu torneo para la comunidad</p>
+      </div>
+
+      <form id="createTournamentForm">
+        <div class="form-group">
+          <label for="tournamentName">NOMBRE DEL TORNEO</label>
+          <input
+            id="tournamentName"
+            type="text"
+            placeholder="ej. Copa NexArena Verano 2025"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>JUEGO</label>
+          <div class="modal-tags" id="modalGames">
+            <button type="button" class="tag active">🎯 Valorant</button>
+            <button type="button" class="tag">🧙 LoL</button>
+            <button type="button" class="tag">🔫 CS2</button>
+            <button type="button" class="tag">⚽ FIFA</button>
+            <button type="button" class="tag">🎮 Otro</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="format">FORMATO</label>
+            <select id="format">
+              <option>Eliminación Simple</option>
+              <option>Eliminación Doble</option>
+              <option>Round Robin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="level">NIVEL</label>
+            <select id="level">
+              <option>Todos</option>
+              <option>Principiante</option>
+              <option>Intermedio</option>
+              <option>Avanzado</option>
+              <option>Pro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="participants">MÁX. PARTICIPANTES</label>
+            <input id="participants" type="number" min="2" value="64" />
+          </div>
+
+          <div class="form-group">
+            <label for="prize">PREMIO (USD)</label>
+            <input id="prize" type="number" min="0" value="500" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="startDate">FECHA DE INICIO</label>
+          <input id="startDate" type="datetime-local" required />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="closeModal">Cancelar</button>
+          <button type="submit" class="primary-btn">Publicar Torneo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
