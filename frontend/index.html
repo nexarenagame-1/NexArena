@@ -15,11 +15,9 @@
   >
 </head>
 <body>
-  <!-- Contenedor principal -->
+<!-- Contenedor principal -->
   <div class="layout">
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
+    
     <aside class="sidebar">
       <div>
         <!-- Logo -->
@@ -70,15 +68,22 @@
         </div>
       </div>
 
-      <!-- Usuario abajo -->
-      <div class="user-card">
-        <div class="user-avatar">JG</div>
-        <div>
-          <h4>JuanGamer</h4>
-          <p>Oro II · 1,842 MMR</p>
+     <!-- Usuario abajo -->
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar sidebar-user-avatar">US</div>
+          <div>
+            <h4 id="sidebarUsername">Usuario</h4>
+            <p id="sidebarUserRank">Rango · 0 MMR</p>
+          </div>
         </div>
+
+        <button id="logoutBtn" class="outline-btn logout-btn">
+          Cerrar sesión
+        </button>
       </div>
     </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
     <!-- =========================
          CONTENIDO
@@ -86,11 +91,18 @@
     <main class="main">
       <!-- Topbar -->
       <header class="topbar">
-        <div class="page-title-box">
-          <h2 id="pageTitle">Dashboard</h2>
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle">☰</button>
+          <div class="page-title-box">
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
         </div>
 
         <div class="topbar-actions">
+          <div class="top-auth">
+            <button id="openLogin">Iniciar sesión</button>
+            <button id="openRegister">Registrarse</button>
+          </div>
           <div class="search">
             <span>🔍</span>
             <input type="text" placeholder="Buscar torneos..." />
@@ -430,6 +442,24 @@
               <span class="panel-muted">2,841 en línea</span>
             </div>
 
+            <div class="card pending-challenges">
+              <div class="section-header">
+                <h3>Retos Enviados</h3>
+              </div>
+              <div id="sentChallengesList" class="players-list">
+                <p style="opacity: 0.8;">No has enviado retos.</p>
+              </div>
+            </div>
+
+            <div class="card pending-challenges" style="margin-top: 20px;">
+              <div class="section-header">
+                <h3>Retos Recibidos</h3>
+              </div>
+              <div id="receivedChallengesList" class="players-list">
+                <p style="opacity: 0.8;">No has recibido retos.</p>
+               </div>
+            </div>
+
             <div class="players-list">
               <div class="player-row">
                 <span class="dot online"></span>
@@ -563,8 +593,17 @@
           <div class="profile-left">
             <div class="profile-avatar big">JG</div>
             <div>
-              <h2>JuanGamer</h2>
-              <p>@juangamer · Bogotá, Colombia · Miembro desde Ene 2024</p>
+              <h2>Brayan18</h2>
+              <p>@Brayan18 · Bogotá, Colombia · Miembro desde Ene 2024</p>
+
+              <div class="card profile-history-card">
+                <div class="section-header">
+                  <h3>Historial de Retos</h3>
+                </div>
+                <div id="profileChallengesHistory" class="players-list">
+                  <p style="opacity: 0.8;">No hay retos registrados.</p>
+                </div>
+              </div>
 
               <div class="tags">
                 <span class="tag active">⚔️ Intermedio</span>
@@ -791,6 +830,72 @@
     </div>
   </div>
 
+<div id="authModal" class="auth-modal">
+  <div class="auth-box">
+    <button id="closeAuthModal" class="close-modal">✕</button>
+    <div class="auth-brand">
+      <div class="auth-brand-line"></div>
+      <h2>Nex<span>Arena</span></h2>
+    </div>
+    <p class="auth-sub">Accede al campo de batalla</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+      <button class="auth-tab" data-tab="register">Registrarse</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="authLogin" class="auth-form active">
+      <div class="auth-field">
+        <label>USUARIO</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">👤</span>
+          <input type="text" id="loginUsername" placeholder="Tu usuario" />
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>CONTRASEÑA</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">🔒</span>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+        </div>
+      </div>
+      <button id="loginBtn" class="auth-submit">⚡ Iniciar Sesión</button>
+      <p class="auth-switch">¿No tienes cuenta? <a href="#" id="switchToRegister">Regístrate</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="authRegister" class="auth-form">
+      <div class="auth-field">
+        <label>USUARIO</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">👤</span>
+          <input type="text" id="registerUsername" placeholder="Elige un usuario" />
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>CORREO</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">📧</span>
+          <input type="email" id="registerEmail" placeholder="tu@correo.com" />
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>CONTRASEÑA</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">🔒</span>
+          <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" />
+        </div>
+      </div>
+      <button id="registerBtn" class="auth-submit">🔥 Crear Cuenta</button>
+      <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="switchToLogin">Inicia sesión</a></p>
+    </div>
+
+    <div class="auth-divider">
+      <span>NexArena v1.0</span>
+    </div>
+  </div>
+</div>
   <script src="script.js"></script>
 </body>
 </html>
